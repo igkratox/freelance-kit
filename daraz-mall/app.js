@@ -134,6 +134,10 @@ function addToCart(id, variant = null, openDrawer = false) {
   else state.cart.push({ id: p.id, title: p.title, price: p.price, variant: chosen, qty: 1 })
   save('dm_cart', state.cart)
   renderCart()
+  const badge = el('cart-count')
+  badge.classList.remove('pop')
+  void badge.offsetWidth
+  badge.classList.add('pop')
   toast(`Added ${p.title}`)
   if (openDrawer) toggleCart(true)
 }
