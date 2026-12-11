@@ -1,14 +1,16 @@
+const FALLBACK_IMG = 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80'
+
 const DEFAULT_PRODUCTS = [
-  { id: 'p1', title: 'QCY T13 ANC Wireless Earbuds', cat: 'electronics', price: 1850, oldPrice: 2890, rating: 4.9, sold: 1420, stockPct: 78, flash: true, icon: '🎧', variants: ['Matte Black', 'Pearl White'], desc: '30-hour playback, 4-mic ENC call clarity, USB-C fast charge.' },
-  { id: 'p2', title: 'Amazfit Bip 5 Bluetooth Calling Watch', cat: 'watches', price: 4250, oldPrice: 5990, rating: 4.8, sold: 610, stockPct: 64, flash: true, icon: '⌚', variants: ['Graphite', 'Cream', 'Pink'], desc: '1.91" ultra-large display, 120+ sports modes, 10-day battery.' },
-  { id: 'p3', title: 'Anker PowerCore 10000mAh 22.5W', cat: 'electronics', price: 2150, oldPrice: 2950, rating: 4.9, sold: 980, stockPct: 82, flash: true, icon: '🔋', variants: ['Black', 'Navy'], desc: 'Slim pocket-size fast charger with dual USB-C PD.' },
-  { id: 'p4', title: 'Redragon K617 Fizz 60% Mechanical Keyboard', cat: 'gaming', price: 2990, oldPrice: 3800, rating: 4.8, sold: 540, stockPct: 70, flash: true, icon: '⌨️', variants: ['White/Grey', 'Black RGB'], desc: 'Hot-swappable red switches, detachable USB-C cable.' },
-  { id: 'p5', title: 'Urban Runner Breathable Sneakers', cat: 'fashion', price: 1490, oldPrice: 2400, rating: 4.6, sold: 890, stockPct: 50, flash: false, icon: '👟', variants: ['Size 41', 'Size 42', 'Size 43'], desc: 'Lightweight EVA sole built for daily Dhaka commute.' },
-  { id: 'p6', title: 'Baseus 100W Braided Type-C Cable (2m)', cat: 'electronics', price: 490, oldPrice: 750, rating: 4.9, sold: 2310, stockPct: 90, flash: false, icon: '🔌', variants: ['Black 2m', 'Red 1m'], desc: 'Supports laptop & phone fast charging with smart E-marker chip.' },
-  { id: 'p7', title: 'Nordic LED Touch Desk Lamp (Rechargeable)', cat: 'home', price: 890, oldPrice: 1350, rating: 4.7, sold: 760, stockPct: 45, flash: false, icon: '💡', variants: ['Warm White', 'Cool Daylight'], desc: '3 brightness levels, eye-care diffuser, 8h backup.' },
-  { id: 'p8', title: 'Logitech G102 Lightsync Gaming Mouse', cat: 'gaming', price: 1790, oldPrice: 2300, rating: 4.9, sold: 1150, stockPct: 60, flash: false, icon: '🖱️', variants: ['Black', 'White'], desc: '8000 DPI sensor, customizable RGB, crisp tactile clicks.' },
-  { id: 'p9', title: 'Arctic Water-Resistant Laptop Backpack', cat: 'fashion', price: 1650, oldPrice: 2500, rating: 4.7, sold: 430, stockPct: 55, flash: false, icon: '🎒', variants: ['Charcoal', 'Olive'], desc: 'Fits 15.6" laptop, hidden anti-theft pocket, USB port.' },
-  { id: 'p10', title: 'Xiaomi Smart Band 8 Global Edition', cat: 'watches', price: 3100, oldPrice: 3990, rating: 4.8, sold: 820, stockPct: 68, flash: false, icon: '📱', variants: ['Graphite Black', 'Champagne Gold'], desc: '60Hz AMOLED, metallic frame, 16-day typical battery.' }
+  { id: 'p1', title: 'QCY T13 ANC Wireless Earbuds', cat: 'electronics', price: 1850, oldPrice: 2890, rating: 4.9, sold: 1420, stockPct: 78, flash: true, img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=500&q=80', variants: ['Matte Black', 'Pearl White'], desc: '30-hour playback, 4-mic ENC call clarity, USB-C fast charge.' },
+  { id: 'p2', title: 'Amazfit Bip 5 Bluetooth Calling Watch', cat: 'watches', price: 4250, oldPrice: 5990, rating: 4.8, sold: 610, stockPct: 64, flash: true, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80', variants: ['Graphite', 'Cream', 'Pink'], desc: '1.91" ultra-large display, 120+ sports modes, 10-day battery.' },
+  { id: 'p3', title: 'Sony WH-CH720N Noise Canceling Headphones', cat: 'electronics', price: 7490, oldPrice: 9500, rating: 4.9, sold: 420, stockPct: 82, flash: true, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80', variants: ['Black', 'Blue'], desc: 'Ultra-lightweight wireless over-ear headphones with 35h battery.' },
+  { id: 'p4', title: 'Keychron K2 65% Mechanical Keyboard', cat: 'gaming', price: 2990, oldPrice: 3800, rating: 4.8, sold: 540, stockPct: 70, flash: true, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=80', variants: ['White/Grey', 'Black RGB'], desc: 'Hot-swappable mechanical switches, detachable USB-C cable.' },
+  { id: 'p5', title: 'Urban Runner Breathable Sneakers', cat: 'fashion', price: 1490, oldPrice: 2400, rating: 4.6, sold: 890, stockPct: 50, flash: false, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80', variants: ['Size 41', 'Size 42', 'Size 43'], desc: 'Lightweight EVA sole built for daily Dhaka commute.' },
+  { id: 'p6', title: 'Anker 100W USB-C Fast Charger & Cable', cat: 'electronics', price: 1290, oldPrice: 1750, rating: 4.9, sold: 2310, stockPct: 90, flash: false, img: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=500&q=80', variants: ['Black 2m', 'White 1m'], desc: 'Supports laptop & phone fast charging with smart power chip.' },
+  { id: 'p7', title: 'Nordic Minimalist LED Desk Lamp', cat: 'home', price: 890, oldPrice: 1350, rating: 4.7, sold: 760, stockPct: 45, flash: false, img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=500&q=80', variants: ['Warm White', 'Cool Daylight'], desc: '3 brightness levels, eye-care diffuser, rechargeable 8h backup.' },
+  { id: 'p8', title: 'Logitech G102 Lightsync Gaming Mouse', cat: 'gaming', price: 1790, oldPrice: 2300, rating: 4.9, sold: 1150, stockPct: 60, flash: false, img: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=500&q=80', variants: ['Black', 'White'], desc: '8000 DPI sensor, customizable RGB, crisp tactile clicks.' },
+  { id: 'p9', title: 'Arctic Water-Resistant Laptop Backpack', cat: 'fashion', price: 1650, oldPrice: 2500, rating: 4.7, sold: 430, stockPct: 55, flash: false, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80', variants: ['Charcoal', 'Olive'], desc: 'Fits 15.6" laptop, hidden anti-theft pocket, USB port.' },
+  { id: 'p10', title: 'Classic Chronograph Minimalist Watch', cat: 'watches', price: 3100, oldPrice: 3990, rating: 4.8, sold: 820, stockPct: 68, flash: false, img: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=500&q=80', variants: ['Silver Mesh', 'Leather Brown'], desc: 'Scratch-resistant mineral glass, 3ATM water resistance.' }
 ]
 
 const load = (k, fallback) => {
@@ -17,7 +19,7 @@ const load = (k, fallback) => {
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v))
 
 const state = {
-  products: load('dm_products', DEFAULT_PRODUCTS),
+  products: load('dm_products_v2', DEFAULT_PRODUCTS),
   cart: load('dm_cart', []),
   wishlist: load('dm_wish', []),
   orders: load('dm_orders', []),
@@ -64,34 +66,33 @@ let secsLeft = 4 * 3600 + 32 * 60 + 18
 setInterval(() => {
   if (secsLeft <= 0) secsLeft = 5 * 3600
   secsLeft -= 1
-  const h = String(Math.floor(secsLeft / 3600)).padStart(2, '0')
-  const m = String(Math.floor((secsLeft % 3600) / 60)).padStart(2, '0')
-  const s = String(secsLeft % 60).padStart(2, '0')
-  el('t-hr').textContent = h
-  el('t-min').textContent = m
-  el('t-sec').textContent = s
+  el('t-hr').textContent = String(Math.floor(secsLeft / 3600)).padStart(2, '0')
+  el('t-min').textContent = String(Math.floor((secsLeft % 3600) / 60)).padStart(2, '0')
+  el('t-sec').textContent = String(secsLeft % 60).padStart(2, '0')
 }, 1000)
 
-/* Product Card Renderer */
+/* Product Card */
 function cardHTML(p, isFlash = false) {
   const disc = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)
   const wished = state.wishlist.includes(p.id)
   return `
     <article class="p-card">
       ${disc > 0 ? `<span class="disc-tag">-${disc}%</span>` : ''}
-      <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${p.id}" type="button" title="Wishlist">♥</button>
-      <div class="p-thumb" data-open="${p.id}">${p.icon}</div>
+      <button class="wish-btn ${wished ? 'active' : ''}" data-wish="${p.id}" type="button" title="Wishlist">&#9829;</button>
+      <div class="p-thumb-wrap" data-open="${p.id}">
+        <img class="p-thumb-img" src="${p.img || FALLBACK_IMG}" alt="${p.title}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+      </div>
       <h3 class="p-title" data-open="${p.id}">${p.title}</h3>
       <div>
         <span class="p-price">৳${p.price.toLocaleString()}</span>
         ${p.oldPrice > p.price ? `<span class="p-old">৳${p.oldPrice.toLocaleString()}</span>` : ''}
       </div>
       <div class="p-meta">
-        <span>★ ${p.rating}</span>
+        <span>&#9733; ${p.rating}</span>
         <span>${p.sold.toLocaleString()} sold</span>
       </div>
       ${isFlash ? `<div class="stock-bar"><div class="stock-fill" style="width:${p.stockPct}%"></div></div>` : ''}
-      <button class="btn-orange full" data-add="${p.id}" type="button">Add to Cart</button>
+      <button class="btn-brand full" data-add="${p.id}" type="button">Add to Cart</button>
     </article>
   `
 }
@@ -138,8 +139,7 @@ function addToCart(id, variant = null, openDrawer = false) {
 }
 
 function renderCart() {
-  const count = state.cart.reduce((s, i) => s + i.qty, 0)
-  el('cart-count').textContent = count
+  el('cart-count').textContent = state.cart.reduce((s, i) => s + i.qty, 0)
 
   const box = el('cart-items')
   if (!state.cart.length) {
@@ -164,15 +164,13 @@ function renderCart() {
   let disc = 0
   let del = state.cart.length ? Number(el('zone-select').value) : 0
   if (state.voucher === 'DESH100' && sub >= 1000) disc = 100
-  if (state.voucher === 'FREEDEL') del = 0
-  if (sub >= 1500 && state.cart.length) del = 0
+  if (state.voucher === 'FREEDEL' || (sub >= 1500 && state.cart.length)) del = 0
 
   el('sub-val').textContent = `৳${sub.toLocaleString()}`
   el('disc-val').textContent = `-৳${disc.toLocaleString()}`
   el('grand-val').textContent = `৳${Math.max(0, sub - disc + del).toLocaleString()}`
 }
 
-/* Product Detail Modal */
 function openDetail(id) {
   const p = state.products.find((x) => x.id === id)
   if (!p) return
@@ -180,11 +178,11 @@ function openDetail(id) {
   const body = el('modal-detail-body')
   body.innerHTML = `
     <div class="detail-grid">
-      <div class="detail-img">${p.icon}</div>
+      <img class="detail-img" src="${p.img || FALLBACK_IMG}" alt="${p.title}" onerror="this.src='${FALLBACK_IMG}'" />
       <div>
         <span class="mall-badge">DeshMall Verified</span>
         <h3 style="margin:8px 0 4px">${p.title}</h3>
-        <div class="p-meta" style="margin-bottom:8px"><span>★ ${p.rating} (${p.sold} sold)</span><span>In Stock</span></div>
+        <div class="p-meta" style="margin-bottom:8px"><span>&#9733; ${p.rating} (${p.sold} sold)</span><span>In Stock</span></div>
         <div style="margin-bottom:10px">
           <span class="p-price" style="font-size:1.4rem">৳${p.price.toLocaleString()}</span>
           <span class="p-old">৳${p.oldPrice.toLocaleString()}</span>
@@ -196,7 +194,7 @@ function openDetail(id) {
         </div>
         <div class="two-col" style="margin-top:12px">
           <button id="d-add" class="btn-dark" type="button">Add to Cart</button>
-          <button id="d-buy" class="btn-orange" type="button">Buy Now</button>
+          <button id="d-buy" class="btn-brand" type="button">Buy Now</button>
         </div>
       </div>
     </div>
@@ -224,7 +222,6 @@ function toggleCart(show) {
   d.setAttribute('aria-hidden', String(!show))
 }
 
-/* Global Click Delegation */
 document.addEventListener('click', (e) => {
   const addId = e.target.closest('[data-add]')?.dataset.add
   if (addId) return addToCart(addId)
@@ -364,7 +361,7 @@ el('seller-form').onsubmit = (e) => {
     price: Number(el('s-price').value),
     oldPrice: Number(el('s-old').value),
     cat: el('s-cat').value,
-    icon: el('s-icon').value.trim() || '📦',
+    img: el('s-img').value.trim() || FALLBACK_IMG,
     rating: 5.0,
     sold: 1,
     stockPct: 95,
@@ -373,7 +370,7 @@ el('seller-form').onsubmit = (e) => {
     desc: 'Added live via Seller Center.'
   }
   state.products.unshift(newProd)
-  save('dm_products', state.products)
+  save('dm_products_v2', state.products)
   renderAll()
   e.target.reset()
   toggleModal('seller-modal', false)
