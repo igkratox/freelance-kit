@@ -83,16 +83,16 @@ function cardHTML(p, isFlash = false) {
         <img class="p-thumb-img" src="${p.img || FALLBACK_IMG}" alt="${p.title}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
       </div>
       <h3 class="p-title" data-open="${p.id}">${p.title}</h3>
-      <div>
+      <div class="p-price-row num">
         <span class="p-price">৳${p.price.toLocaleString()}</span>
         ${p.oldPrice > p.price ? `<span class="p-old">৳${p.oldPrice.toLocaleString()}</span>` : ''}
       </div>
-      <div class="p-meta">
+      <div class="p-meta num">
         <span>&#9733; ${p.rating}</span>
         <span>${p.sold.toLocaleString()} sold</span>
       </div>
       ${isFlash ? `<div class="stock-bar"><div class="stock-fill" style="width:${p.stockPct}%"></div></div>` : ''}
-      <button class="btn-brand full" data-add="${p.id}" type="button">Add to Cart</button>
+      <button class="btn-accent full" data-add="${p.id}" type="button">Add to cart</button>
     </article>
   `
 }
@@ -197,8 +197,8 @@ function openDetail(id) {
           ${(p.variants || ['Standard']).map((v, i) => `<button type="button" class="var-chip ${i === 0 ? 'active' : ''}" data-v="${v}">${v}</button>`).join('')}
         </div>
         <div class="two-col" style="margin-top:12px">
-          <button id="d-add" class="btn-dark" type="button">Add to Cart</button>
-          <button id="d-buy" class="btn-brand" type="button">Buy Now</button>
+          <button id="d-add" class="btn-dark" type="button">Add to cart</button>
+          <button id="d-buy" class="btn-accent" type="button">Buy now</button>
         </div>
       </div>
     </div>
