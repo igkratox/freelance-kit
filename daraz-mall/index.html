@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeshMall — Online Shopping in Bangladesh</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="util-bar">
+    <div class="container util-inner">
+      <span>Free delivery on orders over ৳1,500 · Use code <strong>DESH100</strong> for ৳100 off</span>
+      <div class="util-links">
+        <button id="btn-track-order" class="link-btn" type="button">Track Order</button>
+        <button id="btn-seller-mode" class="link-btn" type="button">Seller Center</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-box">D</span>
+        <span>DeshMall</span>
+      </a>
+
+      <form id="search-form" class="search-wrap">
+        <input id="search-input" type="search" placeholder="Search in DeshMall (earbuds, sneakers, smartwatch...)" autocomplete="off" />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <button id="btn-wishlist" class="icon-pill" type="button" title="Wishlist">
+          ♥ <span id="wish-count">0</span>
+        </button>
+        <button id="btn-cart" class="cart-pill" type="button">
+          🛒 Cart <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Hero 3-Column Marketplace Block -->
+    <section class="hero-layout">
+      <aside class="cat-sidebar" id="cat-sidebar">
+        <button class="cat-item active" data-cat="all" type="button">All Categories</button>
+        <button class="cat-item" data-cat="electronics" type="button">📱 Electronics &amp; Audio</button>
+        <button class="cat-item" data-cat="watches" type="button">⌚ Watches &amp; Wearables</button>
+        <button class="cat-item" data-cat="fashion" type="button">👟 Men's &amp; Women's Fashion</button>
+        <button class="cat-item" data-cat="home" type="button">🏠 Home &amp; Lifestyle</button>
+        <button class="cat-item" data-cat="gaming" type="button">🎮 Gaming &amp; Accessories</button>
+      </aside>
+
+      <div class="carousel" id="hero-carousel">
+        <div class="slides" id="carousel-slides">
+          <div class="slide s1">
+            <span class="slide-tag">FLASH DEAL · UP TO 55% OFF</span>
+            <h1>Mega Tech &amp; Gadget Fest</h1>
+            <p>Original TWS Earbuds, Smartwatches &amp; Power Banks with 7-day replacement warranty.</p>
+            <a href="#flash-sale" class="btn-white">Shop Flash Sale</a>
+          </div>
+          <div class="slide s2">
+            <span class="slide-tag">STYLE DROP · NEW ARRIVALS</span>
+            <h1>Dhaka Streetwear &amp; Sneakers</h1>
+            <p>Check parcel before paying with nationwide Cash on Delivery across 64 districts.</p>
+            <a href="#catalog" class="btn-white">Explore Fashion</a>
+          </div>
+          <div class="slide s3">
+            <span class="slide-tag">SAVE ৳100 INSTANTLY</span>
+            <h1>Pay via bKash, Nagad or COD</h1>
+            <p>Apply voucher <strong>DESH100</strong> at checkout for ৳100 instant discount.</p>
+            <button id="claim-voucher-btn" class="btn-white" type="button">Copy Code: DESH100</button>
+          </div>
+        </div>
+        <button class="car-nav prev" id="car-prev" type="button" aria-label="Previous">&#8249;</button>
+        <button class="car-nav next" id="car-next" type="button" aria-label="Next">&#8250;</button>
+        <div class="car-dots" id="car-dots"></div>
+      </div>
+
+      <aside class="promo-panel">
+        <div class="promo-card">
+          <span class="mall-badge">DeshMall Verified</span>
+          <h3>Instant Voucher</h3>
+          <p>Get <strong>৳100 OFF</strong> on orders above ৳1,000</p>
+          <button id="copy-voucher-side" class="btn-orange full" type="button">Claim DESH100</button>
+        </div>
+        <div class="trust-list">
+          <div>✔ 100% Authentic Products</div>
+          <div>🚚 24–48h Dhaka Delivery</div>
+          <div>↩ 7 Days Easy Return</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Flash Sale Section -->
+    <section id="flash-sale" class="panel-section">
+      <div class="section-bar">
+        <div class="flash-title">
+          <h2>⚡ Flash Sale</h2>
+          <span class="ending-label">Ending in</span>
+          <div class="timer" id="flash-timer">
+            <span id="t-hr">04</span>:<span id="t-min">32</span>:<span id="t-sec">18</span>
+          </div>
+        </div>
+        <a href="#catalog" class="see-all">SHOP ALL &rsaquo;</a>
+      </div>
+      <div id="flash-grid" class="prod-grid"></div>
+    </section>
+
+    <!-- Just For You / Full Catalog -->
+    <section id="catalog" class="panel-section">
+      <div class="section-bar wrap">
+        <h2>Just For You</h2>
+        <div class="controls-row">
+          <select id="price-filter" aria-label="Filter by price">
+            <option value="all">Any Price</option>
+            <option value="under1000">Under ৳1,000</option>
+            <option value="1000to3000">৳1,000 – ৳3,000</option>
+            <option value="over3000">৳3,000+</option>
+          </select>
+          <select id="sort-select" aria-label="Sort products">
+            <option value="popular">Sort: Best Selling</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+      <div id="catalog-grid" class="prod-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Customer Care</h4>
+        <p>Help Center · How to Buy · Returns &amp; Refunds · Contact: 01700-000000</p>
+      </div>
+      <div>
+        <h4>Payment Methods</h4>
+        <p>Cash on Delivery · bKash · Nagad · Visa / Mastercard (Demo)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="product-modal"></div>
+    <div class="modal-card detail-card">
+      <button class="modal-close" data-close="product-modal" type="button">&times;</button>
+      <div id="modal-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div id="track-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="track-modal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="track-modal" type="button">&times;</button>
+      <h3>Your Orders &amp; Tracking</h3>
+      <div id="orders-list" class="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- Seller Center Modal (Live Product Add) -->
+  <div id="seller-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="seller-modal"></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close="seller-modal" type="button">&times;</button>
+      <h3>Seller Center — Add Product Live</h3>
+      <p class="muted">Demo feature: products added here appear instantly in the catalog (saved in browser).</p>
+      <form id="seller-form" class="stack-form">
+        <label>Product Title <input id="s-title" required placeholder="e.g. Mechanical Gaming Keyboard" /></label>
+        <div class="two-col">
+          <label>Price (৳) <input id="s-price" type="number" min="50" required placeholder="1950" /></label>
+          <label>Original Price (৳) <input id="s-old" type="number" min="50" required placeholder="2600" /></label>
+        </div>
+        <div class="two-col">
+          <label>Category
+            <select id="s-cat">
+              <option value="electronics">Electronics &amp; Audio</option>
+              <option value="watches">Watches &amp; Wearables</option>
+              <option value="fashion">Fashion</option>
+              <option value="home">Home &amp; Lifestyle</option>
+              <option value="gaming">Gaming</option>
+            </select>
+          </label>
+          <label>Icon Emoji <input id="s-icon" value="⌨️" maxlength="4" /></label>
+        </div>
+        <button type="submit" class="btn-orange full">Publish Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <aside id="cart-drawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" id="cart-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>Shopping Cart</h3>
+        <button id="cart-close" class="modal-close static" type="button">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+
+      <div class="voucher-row">
+        <input id="voucher-input" type="text" placeholder="Voucher code (try DESH100)" />
+        <button id="apply-voucher" type="button" class="btn-dark">Apply</button>
+      </div>
+
+      <form id="checkout-form" class="stack-form">
+        <div class="totals-box">
+          <div class="row"><span>Subtotal</span><strong id="sub-val">৳0</strong></div>
+          <div class="row"><span>Discount</span><strong id="disc-val" class="green">-৳0</strong></div>
+          <div class="row">
+            <span>Delivery</span>
+            <select id="zone-select">
+              <option value="70">Inside Dhaka (৳70)</option>
+              <option value="130">Outside Dhaka (৳130)</option>
+            </select>
+          </div>
+          <div class="row grand"><span>Total Payable</span><strong id="grand-val">৳0</strong></div>
+        </div>
+
+        <input id="c-name" required placeholder="Full Name" />
+        <input id="c-phone" type="tel" required pattern="01[0-9]{9}" placeholder="Mobile (01XXXXXXXXX)" />
+        <textarea id="c-addr" rows="2" required placeholder="Full Delivery Address"></textarea>
+
+        <div class="pay-pills">
+          <label><input type="radio" name="pay" value="COD" checked /> Cash on Delivery</label>
+          <label><input type="radio" name="pay" value="bKash" /> bKash</label>
+          <label><input type="radio" name="pay" value="Nagad" /> Nagad</label>
+        </div>
+        <input id="c-trx" class="hidden" placeholder="bKash/Nagad TrxID (e.g. 9K4L2M)" />
+
+        <button type="submit" class="btn-orange full">Place Order Now</button>
+      </form>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
